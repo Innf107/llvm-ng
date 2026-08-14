@@ -15,6 +15,7 @@ module LLVM.Core (
     getNamedFunction,
     appendBasicBlock,
     getParam,
+    setValueName,
     setIsInBounds,
     isInBounds,
     Target.initializeAllTargets,
@@ -411,7 +412,7 @@ llvmVersion = unsafePerformIO do
     alloca \majorPtr ->
         alloca \minorPtr ->
             alloca \patchPtr -> do
-                Missing.llvmGetVersion majorPtr minorPtr patchPtr
+                Missing.getVersion majorPtr minorPtr patchPtr
                 major <- peek majorPtr
                 minor <- peek minorPtr
                 patch <- peek patchPtr
@@ -1216,3 +1217,5 @@ runPassesOnFunction (MkValue function_) passes targetMachine options = liftIO do
             withMaybeTargetMachine targetMachine \targetMachineRef -> do
                 errorRef <- Missing.runPassesOnFunction function_ passesCString targetMachineRef optionsRef
                 handleErrorRef (Just "runPassesOnFunction") errorRef
+
+wrapAs "setValueName" 'Missing.setValueName2 "Set the string name of a value."
