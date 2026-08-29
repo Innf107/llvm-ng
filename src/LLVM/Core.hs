@@ -16,6 +16,7 @@ module LLVM.Core (
     appendBasicBlock,
     getParam,
     setValueName,
+    getValueName,
     setIsInBounds,
     isInBounds,
     Target.initializeAllTargets,
@@ -365,7 +366,7 @@ import Data.Vector.Storable qualified as Storable
 import Data.Vector.Storable.Mutable qualified as Storable.Mutable
 import Data.Vector.Strict qualified as Strict
 import Foreign (Ptr, Storable (peek), alloca, newForeignPtr, nullPtr, poke)
-import Foreign.C (CUInt, withCString)
+import Foreign.C (CUInt, withCString, CSize (CSize))
 import GHC.Stack (HasCallStack)
 import LLVM.Core.Context
 import LLVM.FFI.Core qualified as Raw
@@ -1219,3 +1220,10 @@ runPassesOnFunction (MkValue function_) passes targetMachine options = liftIO do
                 handleErrorRef (Just "runPassesOnFunction") errorRef
 
 wrapAs "setValueName" 'Missing.setValueName2 "Set the string name of a value."
+
+getValueName :: (MonadIO io) => Value -> io Text
+getValueName (MkValue value) = liftIO do
+    alloca @CSize \lengthPointer -> do
+        cstring <- Missing.getValueName2 value lengthPointer
+        length <- peek lengthPointer
+        Text.Foreign.peekCStringLen (cstring, fromIntegral length)

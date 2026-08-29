@@ -1155,3 +1155,7 @@ foreign import capi unsafe "llvm-c/Core.h LLVMGetVersion"
 
 foreign import capi unsafe "llvm-c/Core.h LLVMSetValueName2"
     setValueName2 :: Raw.ValueRef -> CStringLenAsText -> CSize -> IO ()
+
+foreign import capi unsafe "llvm-c/Core.h LLVMGetValueName2"
+    getValueName2 :: Raw.ValueRef -> Ptr CSize -> IO CString
+
