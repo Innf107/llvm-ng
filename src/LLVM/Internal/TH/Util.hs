@@ -8,9 +8,9 @@ import GHC.Ptr (Ptr (Ptr))
 import Language.Haskell.TH qualified as TH
 
 cEnum :: String -> [String] -> TH.DecsQ
-cEnum name constructors = cEnumWithValues name (zip [0 ..] constructors)
+cEnum name constructors = cEnumWithValues name (zip constructors [0 ..])
 
-cEnumWithValues :: String -> [(Int, String)] -> TH.DecsQ
+cEnumWithValues :: String -> [(String, Int)] -> TH.DecsQ
 cEnumWithValues name constructors = do
     let rawTypeName = TH.mkName ("Raw" <> name)
     let typeName = TH.mkName name
@@ -25,7 +25,7 @@ cEnumWithValues name constructors = do
             typeName
             []
             Nothing
-            [TH.normalC (TH.mkName name) [] | (_, name) <- constructors]
+            [TH.normalC (TH.mkName name) [] | (name, _) <- constructors]
             []
 
     wrapSignature <- TH.sigD wrapName [t|$(TH.conT rawTypeName) -> $(TH.conT typeName)|]
@@ -36,7 +36,7 @@ cEnumWithValues name constructors = do
         TH.funD
             wrapName
             ( [ TH.clause [TH.litP (TH.integerL (fromIntegral index))] (TH.normalB (TH.conE (TH.mkName constructorName))) []
-              | (index, constructorName) <- constructors
+              | (constructorName, index) <- constructors
               ]
                 <> [TH.clause [(TH.varP wildcardName)] (TH.normalB [e|error $ "Invalid value for enum: " <> show $(TH.varE wildcardName)|]) []]
             )
@@ -45,7 +45,7 @@ cEnumWithValues name constructors = do
         TH.funD
             unwrapName
             ( [ TH.clause [TH.conP (TH.mkName constructorName) []] (TH.normalB (TH.litE (TH.integerL (fromIntegral index)))) []
-              | (index, constructorName) <- constructors
+              | (constructorName, index) <- constructors
               ]
             )
 

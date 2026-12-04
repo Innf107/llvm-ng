@@ -17,7 +17,7 @@ import Foreign.Ptr (Ptr)
 import Foreign.Storable (peek)
 import LLVM.FFI.Core qualified as Raw
 import LLVM.FFI.Target qualified as Raw
-import LLVM.Internal.TH.Util (cEnum, foreignPointerWrapper)
+import LLVM.Internal.TH.Util (cEnum, cEnumWithValues, foreignPointerWrapper)
 import System.OsPath (OsPath)
 import System.OsPath qualified as OsPath
 
@@ -501,13 +501,13 @@ type PassBuilderOptionsRef = Ptr OpaquePassBuilderOptions
 data OpaqueError
 type ErrorRef = Ptr OpaqueError
 
-cEnum
+cEnumWithValues
   "AtomicOrdering"
-  [ "AtomicOrderingNotAtomic"
-  , "AtomicOrderingUnordered"
-  , "AtomicOrderingMonotonic"
-  , "AtomicOrderingAcquire"
-  , "AtomicOrderingRelease"
-  , "AtomicOrderingAcquireRelease"
-  , "AtomicOrderingSequentiallyConsistent"
+  [ ("AtomicOrderingNotAtomic", 0)
+  , ("AtomicOrderingUnordered", 1)
+  , ("AtomicOrderingMonotonic", 2)
+  , ("AtomicOrderingAcquire", 4)
+  , ("AtomicOrderingRelease", 5)
+  , ("AtomicOrderingAcquireRelease", 6)
+  , ("AtomicOrderingSequentiallyConsistent", 7)
   ]
