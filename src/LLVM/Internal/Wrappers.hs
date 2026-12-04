@@ -500,3 +500,14 @@ type PassBuilderOptionsRef = Ptr OpaquePassBuilderOptions
 
 data OpaqueError
 type ErrorRef = Ptr OpaqueError
+
+cEnum
+  "AtomicOrdering"
+  [ "LLVMAtomicOrderingNotAtomic"
+  , "LLVMAtomicOrderingUnordered"
+  , "LLVMAtomicOrderingMonotonic"
+  , "LLVMAtomicOrderingAcquire"
+  , "LLVMAtomicOrderingRelease"
+  , "LLVMAtomicOrderingAcquireRelease"
+  , "LLVMAtomicOrderingSequentiallyConsisten"
+  ]

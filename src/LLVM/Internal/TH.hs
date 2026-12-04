@@ -314,7 +314,7 @@ wrapResult = \case
             getRefWrapperNewtype typeName >>= \case
                 Just (typeName, dataName) -> wrapNewtype typeName dataName
                 Nothing -> fail $ "Unable to auto-wrap Ref newtype " <> show typeName <> " in return position"
-        | "Raw" `List.isPrefixOf` show typeName ->
+        | "Raw" `List.isPrefixOf` TH.nameBase typeName ->
             getEnumWrapper typeName >>= \case
                 Just (wrapperTypeName, wrap, _unwrap) -> wrapFunction wrapperTypeName wrap
                 Nothing -> fail $ "Unable to auto-wrap Raw enum " <> show typeName <> " in return positin"

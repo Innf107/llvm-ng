@@ -22,22 +22,7 @@ import LLVM.Core.Phi (addIncoming)
 import LLVM.FFI.Core qualified as Raw
 import LLVM.FFI.Missing qualified as Missing
 import LLVM.Internal.TH (wrapAs, wrapDirectly)
-import LLVM.Internal.Wrappers (
-    BasicBlock (..),
-    Builder (..),
-    Context (..),
-    FastMathFlags (..),
-    FunctionType (..),
-    FunctionTypeRef,
-    MetaData (..),
-    OperandBundle,
-    OperandBundleRef,
-    Type (..),
-    Value (..),
-    unsafeVectorFromCArray,
-    withBuilder,
-    withValueArray,
- )
+import LLVM.Internal.Wrappers
 
 createBuilder :: (?context :: Context, MonadIO io) => io Builder
 createBuilder = liftIO $ do
@@ -292,9 +277,9 @@ wrapDirectly 'Missing.getWeak ""
 
 wrapDirectly 'Missing.setWeak ""
 
--- TODO: LLVMGetOrdering
+wrapDirectly 'Missing.getOrdering ""
 
--- TODO: LLVMSetOrdering
+wrapDirectly 'Missing.setOrdering ""
 
 -- TODO: LLVMGetAtomicRMWBinOp
 

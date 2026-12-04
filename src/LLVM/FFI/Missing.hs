@@ -1159,3 +1159,8 @@ foreign import capi unsafe "llvm-c/Core.h LLVMSetValueName2"
 foreign import capi unsafe "llvm-c/Core.h LLVMGetValueName2"
     getValueName2 :: Raw.ValueRef -> Ptr CSize -> IO CString
 
+foreign import capi unsafe "llvm-c/Core.h LLVMSetOrdering"
+    setOrdering :: Raw.ValueRef -> RawAtomicOrdering -> IO ()
+
+foreign import capi unsafe "llvm-c/Core.h LLVMGetOrdering"
+    getOrdering :: Raw.ValueRef -> IO RawAtomicOrdering
