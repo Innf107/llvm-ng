@@ -350,6 +350,7 @@ module LLVM.Core (
     -- * Other
     IntPredicate (..),
     RealPredicate (..),
+    Wrappers.AtomicOrdering (..),
     getGEPSourceElementType,
 ) where
 
@@ -366,7 +367,7 @@ import Data.Vector.Storable qualified as Storable
 import Data.Vector.Storable.Mutable qualified as Storable.Mutable
 import Data.Vector.Strict qualified as Strict
 import Foreign (Ptr, Storable (peek), alloca, newForeignPtr, nullPtr, poke)
-import Foreign.C (CUInt, withCString, CSize (CSize))
+import Foreign.C (CSize (CSize), CUInt, withCString)
 import GHC.Stack (HasCallStack)
 import LLVM.Core.Context
 import LLVM.FFI.Core qualified as Raw
