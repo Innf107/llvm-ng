@@ -509,5 +509,5 @@ cEnum
   , "AtomicOrderingAcquire"
   , "AtomicOrderingRelease"
   , "AtomicOrderingAcquireRelease"
-  , "AtomicOrderingSequentiallyConsisten"
+  , "AtomicOrderingSequentiallyConsistent"
   ]
