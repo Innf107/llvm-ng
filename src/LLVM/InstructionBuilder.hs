@@ -17,7 +17,7 @@ import Data.Vector.Strict qualified as Vector
 import Foreign (Ptr, Storable (sizeOf), allocaBytes, newForeignPtr)
 import Foreign.C (CString, CUInt)
 import Foreign.Ptr (nullPtr)
-import LLVM.Core (FastMathFlags)
+import LLVM.Core (FastMathFlags, setAlignment)
 import LLVM.Core.Phi (addIncoming)
 import LLVM.FFI.Core qualified as Raw
 import LLVM.FFI.Missing qualified as Missing
@@ -255,9 +255,25 @@ wrapDirectly 'Raw.buildArrayAlloca ""
 
 wrapDirectly 'Raw.buildFree ""
 
-wrapAs "buildLoad" 'Raw.buildLoad2 ""
 
-wrapDirectly 'Raw.buildStore ""
+wrapAs "buildLoadWithoutAlignment" 'Raw.buildLoad2 ""
+
+-- | Build a load instruction loading a value of the given pointer from a pointer
+-- with the specified alignment.
+buildLoad :: MonadIO io => Builder -> Type -> Value -> Int -> Text -> io Value
+buildLoad builder type_ pointer alignment name = do
+    load <- buildLoadWithoutAlignment builder type_ pointer name
+    setAlignment load alignment
+    pure load
+
+wrapAs "buildStoreWithoutAlignment" 'Raw.buildStore ""
+
+-- | Build a store instruction with a given alignment 
+buildStore :: MonadIO io => Builder -> Value -> Value -> Int -> io Value 
+buildStore builder source destination alignment = do
+    store <- buildStoreWithoutAlignment builder source destination
+    setAlignment store alignment
+    pure store
 
 wrapAs "buildGetElementPtr" 'Raw.buildGEP2 ""
 
