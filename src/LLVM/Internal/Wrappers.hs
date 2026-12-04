@@ -503,11 +503,11 @@ type ErrorRef = Ptr OpaqueError
 
 cEnum
   "AtomicOrdering"
-  [ "LLVMAtomicOrderingNotAtomic"
-  , "LLVMAtomicOrderingUnordered"
-  , "LLVMAtomicOrderingMonotonic"
-  , "LLVMAtomicOrderingAcquire"
-  , "LLVMAtomicOrderingRelease"
-  , "LLVMAtomicOrderingAcquireRelease"
-  , "LLVMAtomicOrderingSequentiallyConsisten"
+  [ "AtomicOrderingNotAtomic"
+  , "AtomicOrderingUnordered"
+  , "AtomicOrderingMonotonic"
+  , "AtomicOrderingAcquire"
+  , "AtomicOrderingRelease"
+  , "AtomicOrderingAcquireRelease"
+  , "AtomicOrderingSequentiallyConsisten"
   ]
